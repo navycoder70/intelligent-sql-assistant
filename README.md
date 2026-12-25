@@ -4,7 +4,7 @@ A Turkish retail reporting workspace. Compare store capacity, sales and stock us
 
 ![Outlet capacity change in three synthetic categories](docs/report.png)
 
-[API schema](docs/openapi.json) · [Report engine and dataset generator](ai/main.py) · [Integration checks](ai/test_main.py)
+[64-second walkthrough](docs/demo.mp4) · [API schema](docs/openapi.json) · [Report engine and dataset generator](ai/main.py) · [Integration checks](ai/test_main.py)
 
 ## Run
 
