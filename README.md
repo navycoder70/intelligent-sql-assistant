@@ -43,3 +43,15 @@ In ai/ with Python 3.12, run `pip install -r requirements.txt` and `python -m py
 The fallback understands the examples above and a limited vocabulary. This version uses a fixed schema, not dynamic schema discovery. It does not support arbitrary filters or complex period arithmetic. Weeks are synthetic. Stock and capacity are snapshots, sales also include a period sum. Excel reruns the question, so optional model output can vary.
 
 Next steps include a SQL Server integration fixture, schema retrieval, user-specific authorization and comparison against a larger Turkish intent benchmark.
+
+## Measured SQL results and follow-up questions
+
+Run `python benchmark.py` from ai/ for 72 Turkish template combinations across 3 metrics, 6 intervals, 2 grouping dimensions and 2 store scopes. The benchmark compares returned groups and integer values with an independent grouping of the same fixtures. TestClient latency includes request processing and SQLite. These results describe the constrained planner, not LLM accuracy.
+
+POST /api/dialog on the Python service with the following body. The read-only demonstration uses an isolated synthetic panel covering two years, with weeks 41–52 as its only period. Send the first turn, then the first two, then all three. The client carries context. Unsupported follow-ups return 422.
+
+```json
+{"messages":["Son 12 haftada kapasitesi artmasına rağmen satışları düşen mağazaları getir.","Sadece outlet mağazalarını göster.","Bunları geçen yılın aynı dönemiyle karşılaştır."]}
+```
+
+[Inspect the trace](https://navycoder70.github.io/en/projects/mercek/)

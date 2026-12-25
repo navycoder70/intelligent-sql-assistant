@@ -1,0 +1,2161 @@
+{
+  "total": 72,
+  "passed": 72,
+  "p95": 17.276,
+  "traces": [
+    {
+      "question": "Türkiye  son 2 hafta kategori bazında kapasite",
+      "ms": 101.753,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          984,
+          990,
+          6
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta kategori bazında kapasite",
+      "ms": 15.611,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          632,
+          635,
+          3
+        ],
+        [
+          "Denim",
+          424,
+          423,
+          -1
+        ],
+        [
+          "Outdoor",
+          528,
+          529,
+          1
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 2 hafta mağaza bazında kapasite",
+      "ms": 15.176,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          900,
+          906,
+          6
+        ],
+        [
+          "İzmir",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta mağaza bazında kapasite",
+      "ms": 14.141,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta kategori bazında kapasite",
+      "ms": 16.571,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          984,
+          990,
+          6
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta kategori bazında kapasite",
+      "ms": 15.239,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          632,
+          635,
+          3
+        ],
+        [
+          "Denim",
+          424,
+          423,
+          -1
+        ],
+        [
+          "Outdoor",
+          528,
+          529,
+          1
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta mağaza bazında kapasite",
+      "ms": 15.362,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          900,
+          906,
+          6
+        ],
+        [
+          "İzmir",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta mağaza bazında kapasite",
+      "ms": 14.346,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          828,
+          831,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta kategori bazında kapasite",
+      "ms": 14.411,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          978,
+          990,
+          12
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          825,
+          831,
+          6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta kategori bazında kapasite",
+      "ms": 14.194,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          629,
+          635,
+          6
+        ],
+        [
+          "Denim",
+          425,
+          423,
+          -2
+        ],
+        [
+          "Outdoor",
+          527,
+          529,
+          2
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta mağaza bazında kapasite",
+      "ms": 15.763,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          894,
+          906,
+          12
+        ],
+        [
+          "İzmir",
+          825,
+          831,
+          6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta mağaza bazında kapasite",
+      "ms": 15.563,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          825,
+          831,
+          6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta kategori bazında kapasite",
+      "ms": 12.907,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          972,
+          990,
+          18
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          822,
+          831,
+          9
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta kategori bazında kapasite",
+      "ms": 11.575,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          626,
+          635,
+          9
+        ],
+        [
+          "Denim",
+          426,
+          423,
+          -3
+        ],
+        [
+          "Outdoor",
+          526,
+          529,
+          3
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta mağaza bazında kapasite",
+      "ms": 14.918,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          888,
+          906,
+          18
+        ],
+        [
+          "İzmir",
+          822,
+          831,
+          9
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta mağaza bazında kapasite",
+      "ms": 15.428,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          822,
+          831,
+          9
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta kategori bazında kapasite",
+      "ms": 15.568,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          954,
+          990,
+          36
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          813,
+          831,
+          18
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta kategori bazında kapasite",
+      "ms": 14.885,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          617,
+          635,
+          18
+        ],
+        [
+          "Denim",
+          429,
+          423,
+          -6
+        ],
+        [
+          "Outdoor",
+          523,
+          529,
+          6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta mağaza bazında kapasite",
+      "ms": 15.689,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          870,
+          906,
+          36
+        ],
+        [
+          "İzmir",
+          813,
+          831,
+          18
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta mağaza bazında kapasite",
+      "ms": 15.327,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          813,
+          831,
+          18
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta kategori bazında kapasite",
+      "ms": 14.829,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          912,
+          990,
+          78
+        ],
+        [
+          "Denim",
+          672,
+          672,
+          0
+        ],
+        [
+          "Outdoor",
+          792,
+          831,
+          39
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta kategori bazında kapasite",
+      "ms": 14.778,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          596,
+          635,
+          39
+        ],
+        [
+          "Denim",
+          436,
+          423,
+          -13
+        ],
+        [
+          "Outdoor",
+          516,
+          529,
+          13
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta mağaza bazında kapasite",
+      "ms": 16.495,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "Bursa",
+          828,
+          906,
+          78
+        ],
+        [
+          "İzmir",
+          792,
+          831,
+          39
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta mağaza bazında kapasite",
+      "ms": 15.466,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.capacity ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.capacity ELSE 0 END) AS final_value, SUM(f.capacity) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          756,
+          756,
+          0
+        ],
+        [
+          "İzmir",
+          792,
+          831,
+          39
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 2 hafta kategori bazında satış",
+      "ms": 15.955,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          341,
+          350,
+          9,
+          691
+        ],
+        [
+          "Denim",
+          369,
+          378,
+          9,
+          747
+        ],
+        [
+          "Outdoor",
+          402,
+          364,
+          -38,
+          766
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta kategori bazında satış",
+      "ms": 15.068,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          236,
+          242,
+          6,
+          478
+        ],
+        [
+          "Denim",
+          239,
+          245,
+          6,
+          484
+        ],
+        [
+          "Outdoor",
+          261,
+          267,
+          6,
+          528
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 2 hafta mağaza bazında satış",
+      "ms": 14.948,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          381,
+          390,
+          9,
+          771
+        ],
+        [
+          "Bursa",
+          376,
+          338,
+          -38,
+          714
+        ],
+        [
+          "İzmir",
+          355,
+          364,
+          9,
+          719
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta mağaza bazında satış",
+      "ms": 15.16,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          381,
+          390,
+          9,
+          771
+        ],
+        [
+          "İzmir",
+          355,
+          364,
+          9,
+          719
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta kategori bazında satış",
+      "ms": 12.775,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          367,
+          350,
+          -17,
+          1434
+        ],
+        [
+          "Denim",
+          348,
+          378,
+          30,
+          1452
+        ],
+        [
+          "Outdoor",
+          381,
+          364,
+          -17,
+          1537
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta kategori bazında satış",
+      "ms": 15.349,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          269,
+          242,
+          -27,
+          1022
+        ],
+        [
+          "Denim",
+          225,
+          245,
+          20,
+          940
+        ],
+        [
+          "Outdoor",
+          247,
+          267,
+          20,
+          1028
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta mağaza bazında satış",
+      "ms": 17.369,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          360,
+          390,
+          30,
+          1500
+        ],
+        [
+          "Bursa",
+          355,
+          338,
+          -17,
+          1433
+        ],
+        [
+          "İzmir",
+          381,
+          364,
+          -17,
+          1490
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta mağaza bazında satış",
+      "ms": 16.999,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          360,
+          390,
+          30,
+          1500
+        ],
+        [
+          "İzmir",
+          381,
+          364,
+          -17,
+          1490
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta kategori bazında satış",
+      "ms": 17.276,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          375,
+          350,
+          -25,
+          2991
+        ],
+        [
+          "Denim",
+          309,
+          378,
+          69,
+          2745
+        ],
+        [
+          "Outdoor",
+          342,
+          364,
+          22,
+          2962
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta kategori bazında satış",
+      "ms": 17.059,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          243,
+          242,
+          -1,
+          2032
+        ],
+        [
+          "Denim",
+          199,
+          245,
+          46,
+          1774
+        ],
+        [
+          "Outdoor",
+          221,
+          267,
+          46,
+          1950
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta mağaza bazında satış",
+      "ms": 17.645,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          321,
+          390,
+          69,
+          2841
+        ],
+        [
+          "Bursa",
+          363,
+          338,
+          -25,
+          2942
+        ],
+        [
+          "İzmir",
+          342,
+          364,
+          22,
+          2915
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta mağaza bazında satış",
+      "ms": 15.66,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          321,
+          390,
+          69,
+          2841
+        ],
+        [
+          "İzmir",
+          342,
+          364,
+          22,
+          2915
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta kategori bazında satış",
+      "ms": 15.157,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          333,
+          350,
+          17,
+          4386
+        ],
+        [
+          "Denim",
+          361,
+          378,
+          17,
+          4158
+        ],
+        [
+          "Outdoor",
+          300,
+          364,
+          64,
+          4225
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta kategori bazında satış",
+      "ms": 15.362,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          215,
+          242,
+          27,
+          2934
+        ],
+        [
+          "Denim",
+          265,
+          245,
+          -20,
+          2782
+        ],
+        [
+          "Outdoor",
+          193,
+          267,
+          74,
+          2764
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta mağaza bazında satış",
+      "ms": 15.4,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          326,
+          390,
+          64,
+          4208
+        ],
+        [
+          "Bursa",
+          321,
+          338,
+          17,
+          4289
+        ],
+        [
+          "İzmir",
+          347,
+          364,
+          17,
+          4272
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta mağaza bazında satış",
+      "ms": 14.821,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          326,
+          390,
+          64,
+          4208
+        ],
+        [
+          "İzmir",
+          347,
+          364,
+          17,
+          4272
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta kategori bazında satış",
+      "ms": 15.676,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          354,
+          350,
+          -4,
+          8507
+        ],
+        [
+          "Denim",
+          288,
+          378,
+          90,
+          8239
+        ],
+        [
+          "Outdoor",
+          321,
+          364,
+          43,
+          8467
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta kategori bazında satış",
+      "ms": 15.953,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          229,
+          242,
+          13,
+          5707
+        ],
+        [
+          "Denim",
+          185,
+          245,
+          60,
+          5450
+        ],
+        [
+          "Outdoor",
+          207,
+          267,
+          60,
+          5602
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta mağaza bazında satış",
+      "ms": 15.891,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          300,
+          390,
+          90,
+          8339
+        ],
+        [
+          "Bursa",
+          342,
+          338,
+          -4,
+          8454
+        ],
+        [
+          "İzmir",
+          321,
+          364,
+          43,
+          8420
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta mağaza bazında satış",
+      "ms": 15.694,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          300,
+          390,
+          90,
+          8339
+        ],
+        [
+          "İzmir",
+          321,
+          364,
+          43,
+          8420
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta kategori bazında satış",
+      "ms": 16.039,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          357,
+          350,
+          -7,
+          17442
+        ],
+        [
+          "Denim",
+          291,
+          378,
+          87,
+          17394
+        ],
+        [
+          "Outdoor",
+          324,
+          364,
+          40,
+          17512
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta kategori bazında satış",
+      "ms": 16.011,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          231,
+          242,
+          11,
+          11687
+        ],
+        [
+          "Denim",
+          187,
+          245,
+          58,
+          11561
+        ],
+        [
+          "Outdoor",
+          209,
+          267,
+          58,
+          11671
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta mağaza bazında satış",
+      "ms": 15.019,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          303,
+          390,
+          87,
+          17454
+        ],
+        [
+          "Bursa",
+          345,
+          338,
+          -7,
+          17429
+        ],
+        [
+          "İzmir",
+          324,
+          364,
+          40,
+          17465
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta mağaza bazında satış",
+      "ms": 14.529,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.sales ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.sales ELSE 0 END) AS final_value, SUM(f.sales) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          303,
+          390,
+          87,
+          17454
+        ],
+        [
+          "İzmir",
+          324,
+          364,
+          40,
+          17465
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 2 hafta kategori bazında stok",
+      "ms": 13.806,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          733,
+          730,
+          -3
+        ],
+        [
+          "Denim",
+          393,
+          384,
+          -9
+        ],
+        [
+          "Outdoor",
+          516,
+          557,
+          41
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta kategori bazında stok",
+      "ms": 15.609,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=51 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          456,
+          453,
+          -3
+        ],
+        [
+          "Denim",
+          245,
+          238,
+          -7
+        ],
+        [
+          "Outdoor",
+          327,
+          322,
+          -5
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 2 hafta mağaza bazında stok",
+      "ms": 15.01,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          465,
+          456,
+          -9
+        ],
+        [
+          "Bursa",
+          614,
+          658,
+          44
+        ],
+        [
+          "İzmir",
+          563,
+          557,
+          -6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 2 hafta mağaza bazında stok",
+      "ms": 15.07,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=51 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        51,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          465,
+          456,
+          -9
+        ],
+        [
+          "İzmir",
+          563,
+          557,
+          -6
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta kategori bazında stok",
+      "ms": 13.722,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          707,
+          730,
+          23
+        ],
+        [
+          "Denim",
+          414,
+          384,
+          -30
+        ],
+        [
+          "Outdoor",
+          537,
+          557,
+          20
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta kategori bazında stok",
+      "ms": 16.068,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=49 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          423,
+          453,
+          30
+        ],
+        [
+          "Denim",
+          259,
+          238,
+          -21
+        ],
+        [
+          "Outdoor",
+          341,
+          322,
+          -19
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 4 hafta mağaza bazında stok",
+      "ms": 13.983,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          486,
+          456,
+          -30
+        ],
+        [
+          "Bursa",
+          635,
+          658,
+          23
+        ],
+        [
+          "İzmir",
+          537,
+          557,
+          20
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 4 hafta mağaza bazında stok",
+      "ms": 15.719,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=49 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        49,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          486,
+          456,
+          -30
+        ],
+        [
+          "İzmir",
+          537,
+          557,
+          20
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta kategori bazında stok",
+      "ms": 16.074,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          693,
+          730,
+          37
+        ],
+        [
+          "Denim",
+          453,
+          384,
+          -69
+        ],
+        [
+          "Outdoor",
+          573,
+          557,
+          -16
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta kategori bazında stok",
+      "ms": 14.627,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=45 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          446,
+          453,
+          7
+        ],
+        [
+          "Denim",
+          286,
+          238,
+          -48
+        ],
+        [
+          "Outdoor",
+          366,
+          322,
+          -44
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 8 hafta mağaza bazında stok",
+      "ms": 16.175,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          525,
+          456,
+          -69
+        ],
+        [
+          "Bursa",
+          621,
+          658,
+          37
+        ],
+        [
+          "İzmir",
+          573,
+          557,
+          -16
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 8 hafta mağaza bazında stok",
+      "ms": 14.256,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=45 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        45,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          525,
+          456,
+          -69
+        ],
+        [
+          "İzmir",
+          573,
+          557,
+          -16
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta kategori bazında stok",
+      "ms": 14.258,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          729,
+          730,
+          1
+        ],
+        [
+          "Denim",
+          401,
+          384,
+          -17
+        ],
+        [
+          "Outdoor",
+          612,
+          557,
+          -55
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta kategori bazında stok",
+      "ms": 15.341,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=41 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          471,
+          453,
+          -18
+        ],
+        [
+          "Denim",
+          221,
+          238,
+          17
+        ],
+        [
+          "Outdoor",
+          393,
+          322,
+          -71
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 12 hafta mağaza bazında stok",
+      "ms": 15.656,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          520,
+          456,
+          -64
+        ],
+        [
+          "Bursa",
+          657,
+          658,
+          1
+        ],
+        [
+          "İzmir",
+          565,
+          557,
+          -8
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 12 hafta mağaza bazında stok",
+      "ms": 15.79,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=41 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        41,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          520,
+          456,
+          -64
+        ],
+        [
+          "İzmir",
+          565,
+          557,
+          -8
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta kategori bazında stok",
+      "ms": 14.441,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          690,
+          730,
+          40
+        ],
+        [
+          "Denim",
+          474,
+          384,
+          -90
+        ],
+        [
+          "Outdoor",
+          582,
+          557,
+          -25
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta kategori bazında stok",
+      "ms": 13.063,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=29 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          448,
+          453,
+          5
+        ],
+        [
+          "Denim",
+          304,
+          238,
+          -66
+        ],
+        [
+          "Outdoor",
+          376,
+          322,
+          -54
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 24 hafta mağaza bazında stok",
+      "ms": 14.67,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          546,
+          456,
+          -90
+        ],
+        [
+          "Bursa",
+          618,
+          658,
+          40
+        ],
+        [
+          "İzmir",
+          582,
+          557,
+          -25
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 24 hafta mağaza bazında stok",
+      "ms": 14.98,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=29 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        29,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          546,
+          456,
+          -90
+        ],
+        [
+          "İzmir",
+          582,
+          557,
+          -25
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta kategori bazında stok",
+      "ms": 14.719,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Basic",
+          645,
+          730,
+          85
+        ],
+        [
+          "Denim",
+          471,
+          384,
+          -87
+        ],
+        [
+          "Outdoor",
+          558,
+          557,
+          -1
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta kategori bazında stok",
+      "ms": 15.464,
+      "correct": true,
+      "sql": "SELECT f.category, SUM(CASE WHEN f.week_no=1 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY f.category ORDER BY f.category",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Basic",
+          425,
+          453,
+          28
+        ],
+        [
+          "Denim",
+          309,
+          238,
+          -71
+        ],
+        [
+          "Outdoor",
+          367,
+          322,
+          -45
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye  son 52 hafta mağaza bazında stok",
+      "ms": 16.423,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          543,
+          456,
+          -87
+        ],
+        [
+          "Bursa",
+          573,
+          658,
+          85
+        ],
+        [
+          "İzmir",
+          558,
+          557,
+          -1
+        ]
+      ]
+    },
+    {
+      "question": "Türkiye outlet son 52 hafta mağaza bazında stok",
+      "ms": 14.343,
+      "correct": true,
+      "sql": "SELECT s.store, SUM(CASE WHEN f.week_no=1 THEN f.stock ELSE 0 END) AS initial_value, SUM(CASE WHEN f.week_no=52 THEN f.stock ELSE 0 END) AS final_value, SUM(f.stock) AS period_sum FROM weekly f JOIN stores s ON f.store_id=s.id WHERE f.week_no >= ? AND s.country = ? AND s.format = ? GROUP BY s.store ORDER BY s.store",
+      "params": [
+        1,
+        "Türkiye",
+        "Outlet"
+      ],
+      "rows": [
+        [
+          "Ankara",
+          543,
+          456,
+          -87
+        ],
+        [
+          "İzmir",
+          558,
+          557,
+          -1
+        ]
+      ]
+    }
+  ]
+}

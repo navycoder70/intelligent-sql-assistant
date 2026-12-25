@@ -11,6 +11,7 @@ from typing import Literal
 
 import httpx
 import sqlglot
+from conversation import router
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import Response
 from openpyxl import Workbook
@@ -18,6 +19,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from sqlglot import exp
 
 app = FastAPI(title="Mercek | Retail analytics", version="1.0")
+app.include_router(router)
 SERVER = os.getenv("SQL_SERVER")
 ROLE = os.getenv("DATA_ROLE", "turkey")
 DATABASE = Path(os.getenv("SAMPLE_DB", "retail.db"))
