@@ -114,6 +114,9 @@ def parse(question):
             raise HTTPException(
                 502, "Model geçerli bir rapor planı döndürmedi."
             ) from exc
+    # Normalize point-of-sale and branch nouns before identifying measures.
+    q = re.sub(r"\bsatış\s+nokta\w*", "mağaza", q)
+    q = re.sub(r"\bşube\w*", "mağaza", q)
     metrics = [key for key in METRICS if key in q]
     weeks = re.search(r"(\d+)\s*haft", q)
     if len(metrics) != 1 or re.search(r"\b(ay|yıl|gün|ciro|kâr|ortalama|tahmin)\w*", q):
