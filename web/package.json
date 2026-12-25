@@ -1,0 +1,17 @@
+{
+  "name": "intelligent-sql-assistant",
+  "private": true,
+  "scripts": {
+    "build": "esbuild main.ts --target=es2016 --bundle --minify --outfile=../api/wwwroot/app.js && node copy.cjs"
+  },
+  "dependencies": {
+    "@angular/common": "19.2.15",
+    "@angular/compiler": "19.2.15",
+    "@angular/core": "19.2.15",
+    "@angular/platform-browser": "19.2.15",
+    "echarts": "^6.1.0",
+    "esbuild": "0.25.12",
+    "rxjs": "7.8.2",
+    "zone.js": "0.15.1"
+  }
+}

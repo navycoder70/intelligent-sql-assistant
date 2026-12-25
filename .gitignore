@@ -1,0 +1,17 @@
+.tools/
+.venv/
+.env
+*.zip
+**/bin/
+**/obj/
+__pycache__/
+*.db*
+.data/
+node_modules/
+wwwroot/
+.pytest_cache/
+*.webm
+!docs/demo.webm
+*.log
+*.pid
+.keys/

@@ -1,0 +1,14 @@
+**
+!api/
+!api/*.cs
+!api/*.csproj
+!web/
+!web/*.json
+!web/*.html
+!web/*.css
+!web/*.ts
+!web/*.cjs
+web/node_modules
+api/bin
+api/obj
+api/wwwroot

@@ -1,0 +1,27 @@
+services:
+  app:
+    build: .
+    environment:
+      AI_URL: http://analytics:8200
+    ports:
+      - "127.0.0.1:5081:8080"
+    depends_on:
+      analytics:
+        condition: service_healthy
+  analytics:
+    build: ./ai
+    environment:
+      DATA_ROLE: ${DATA_ROLE:-turkey}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      SQL_SERVER: ${SQL_SERVER:-}
+      SQL_DATABASE: ${SQL_DATABASE:-}
+      SQL_READER: ${SQL_READER:-}
+      SQL_PASSWORD: ${SQL_PASSWORD:-}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    healthcheck:
+      test: ["CMD","python","-c","import urllib.request; urllib.request.urlopen('http://localhost:8200/openapi.json')"]
+      interval: 4s
+      timeout: 3s
+      retries: 30
